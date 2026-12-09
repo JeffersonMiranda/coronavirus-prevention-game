@@ -8,7 +8,7 @@ A mobile-first 2D arcade browser game built with **Phaser 3** and **JavaScript (
 
 ## Gameplay Preview
 
-<!-- Arraste o arquivo demo.mp4 aqui no editor web do GitHub para gerar o player embutido -->
+https://github.com/user-attachments/assets/194b0904-0037-4980-98dc-0ec76971742e
 
 ## Rules & Mechanics
 
