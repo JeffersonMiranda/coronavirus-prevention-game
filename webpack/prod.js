@@ -1,4 +1,4 @@
-const merge = require("webpack-merge");
+const { merge } = require("webpack-merge");
 const path = require("path");
 const base = require("./base");
 const TerserPlugin = require("terser-webpack-plugin");
@@ -29,9 +29,11 @@ module.exports = merge(base, {
   },
   plugins: [
     new CleanWebpackPlugin(),
-    new CopyWebpackPlugin([
-      { from: path.resolve(__dirname, "../public"), to: "public" }
-    ]),
+    new CopyWebpackPlugin({
+      patterns: [
+        { from: path.resolve(__dirname, "../public"), to: "public" }
+      ]
+    }),
     new HtmlWebpackPlugin({
       template: path.resolve(__dirname, "../index.html")
     })
