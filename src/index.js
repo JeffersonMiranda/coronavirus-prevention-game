@@ -23,8 +23,8 @@ const config = {
   physics: {
     default: 'arcade',
     arcade: {
-        gravity: { y: 300 },
-        debug: false
+      gravity: { y: 300 },
+      debug: false
     }
   },
   dom: {
@@ -36,11 +36,11 @@ const config = {
   }
 };
 
- if (window.outerWidth < 768) {
-   const game = new Phaser.Game(config)
- } else {
-   alert('Você precisa de um smartphone para entrar no jogo!')
- }
+if (window.outerWidth < 768) {
+  const game = new Phaser.Game(config)
+} else {
+  alert('You need a smartphone to play the game!')
+}
 
 function MenuCreate() {
   this.background = this.add.image(window.innerWidth / 2, window.innerHeight / 2, 'menuBackground')
@@ -56,10 +56,10 @@ function MenuCreate() {
   gameName.setClassName('gameName')
 
   const rulesItems = [
-    'Regras',
-    '1. Capture todos os itens de combate e prevenção ao novo coronavírus.',
-    '2. Você inicia com três vidas, a cada item não capturado, uma vida é perdida.',
-    '3. O jogo é finalizado se todas as vidas forem perdidas ou se o vírus for capturado.' 
+    'Rules',
+    '1. Catch all the items to fight and prevent the novel coronavirus.',
+    '2. You start with three lives; for each missed item, one life is lost.',
+    '3. The game ends if all lives are lost or if the virus is caught.'
   ]
 
 
@@ -67,20 +67,20 @@ function MenuCreate() {
 
   rulesBoard.setClassName('rulesBoard')
   rulesBoard.setHTML(`<h1> ${rulesItems[0]} </h1> <ul class="no-list-style"> <li> ${rulesItems[1]} </li> <li> ${rulesItems[2]} </li> <li> ${rulesItems[3]} </li> </ul>`)
-  
-  const startButton = this.add.dom(window.innerWidth / 2, window.innerHeight - 250, 'div', null ,'JOGAR')
+
+  const startButton = this.add.dom(window.innerWidth / 2, window.innerHeight - 250, 'div', null, 'PLAY')
 
   startButton.setClassName('startButton disable-dbl-tap-zoom')
 
   const currentScene = this
 
   startButton.addListener('click')
-             .on('click', () => {
-              currentScene.scene.start('gamePlay');
-             })
+    .on('click', () => {
+      currentScene.scene.start('gamePlay');
+    })
 
   const developerName = this.add.dom(window.innerWidth / 2, window.innerHeight - 100)
-                                .createFromHTML(`<span class="developer"> Desenvolvido por <a target="blank" href="https://www.linkedin.com/in/jefferson-1994/">Jefferson Miranda </a> </span>`)
+    .createFromHTML(`<span class="developer"> Developed by <a target="blank" href="https://www.linkedin.com/in/jefferson-1994/">Jefferson Miranda </a> </span>`)
 }
 
 function preload() {
