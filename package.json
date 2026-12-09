@@ -5,7 +5,8 @@
 	"main": "src/index.js",
 	"scripts": {
 		"build": "webpack --config webpack/prod.js",
-		"start": "webpack serve --config webpack/base.js --open"
+		"start": "webpack serve --config webpack/base.js --open",
+		"deploy": "npm run build && gh-pages -d dist"
 	},
 	"repository": {
 		"type": "git",
@@ -24,6 +25,7 @@
 		"clean-webpack-plugin": "^3.0.0",
 		"copy-webpack-plugin": "^14.0.0",
 		"file-loader": "^6.2.0",
+		"gh-pages": "^6.3.0",
 		"html-webpack-plugin": "^5.6.8",
 		"raw-loader": "^4.0.2",
 		"terser-webpack-plugin": "^5.6.1",
