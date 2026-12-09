@@ -1,55 +1,41 @@
-# Phaser 3 Webpack Project Template
+# Corona Prevention Game
 
-A Phaser 3 project template with ES6 support via [Babel 7](https://babeljs.io/) and [Webpack 4](https://webpack.js.org/)
-that includes hot-reloading for development and production-ready builds.
+A mobile-first 2D arcade browser game built with **Phaser 3** and **JavaScript (ES6+)**, created as an interactive awareness experience around COVID-19 prevention habits.
 
-Loading images via JavaScript module `import` is also supported.
+**[Play Live Demo ↗](https://jeffersonmiranda.github.io/coronavirus-prevention-game/)**
 
-## Requirements
+> **Note for Desktop Visitors:** This game is designed for mobile viewports (`width < 768px`). If you are opening the live demo on a desktop browser, enable **Mobile Device Mode** in your browser's DevTools (`F12` / `Cmd+Option+I`) and refresh the page.
 
-[Node.js](https://nodejs.org) is required to install dependencies and run scripts via `npm`.
+## Gameplay Preview
 
-## Available Commands
+<!-- Arraste o arquivo demo.mp4 aqui no editor web do GitHub para gerar o player embutido -->
 
-| Command | Description |
-|---------|-------------|
-| `npm install` | Install project dependencies |
-| `npm start` | Build project and open web server running project |
-| `npm run build` | Builds code bundle with production settings (minification, uglification, etc..) |
+## Rules & Mechanics
 
-## Writing Code
+Players control a basket to catch falling protective items while dodging the virus:
 
-After cloning the repo, run `npm install` from your project directory. Then, you can start the local development
-server by running `npm start`.
+- **Collect Protective Items:** Catch **masks, hand sanitizer, gloves, and soap** to score points and prevent contamination.
+- **Three Lives System:** You start with **3 lives**; missing any falling protective item costs 1 life.
+- **Instant Game Over:** The game ends immediately if all 3 lives are lost or if you catch the **virus**.
+- **Architecture & Physics:** Built around Phaser 3's Arcade Physics (`gravity` collision detection), custom scene transitions (`Menu`, `GamePlay`, `GameOver`), DOM UI overlays, and Web Audio sound effects.
 
+## Tech Stack
 
-After starting the development server with `npm start`, you can edit any files in the `src` folder
-and webpack will automatically recompile and reload your server (available at `http://localhost:8080`
-by default).
+- **Game Engine:** Phaser 3 (Arcade Physics, Scene Management, DOM Elements, Web Audio)
+- **Language & Build:** JavaScript (ES6+), Babel 7, Webpack 5
+- **Deployment:** GitHub Pages (`gh-pages`)
 
-## Customizing Template
+## Running & Deploying
 
-### Babel
-You can write modern ES6+ JavaScript and Babel will transpile it to a version of JavaScript that you
-want your project to support. The targeted browsers are set in the `.babelrc` file and the default currently
-targets all browsers with total usage over "0.25%" but excludes IE11 and Opera Mini.
+```bash
+# Install dependencies
+npm install
 
-  ```
-  "browsers": [
-    ">0.25%",
-    "not ie 11",
-    "not op_mini all"
-  ]
-  ```
+# Start local development server
+npm start
 
-### Webpack
-If you want to customize your build, such as adding a new webpack loader or plugin (i.e. for loading CSS or fonts), you can
-modify the `webpack/base.js` file for cross-project changes, or you can modify and/or create
-new configuration files and target them in specific npm tasks inside of `package.json'.
+# Build production bundle (/dist)
+npm run build
 
-## Deploying Code
-After you run the `npm run build` command, your code will be built into a single bundle located at 
-`dist/bundle.min.js` along with any other assets you project depended. 
-
-If you put the contents of the `dist` folder in a publicly-accessible location (say something like `http://mycoolserver.com`), 
-you should be able to open `http://mycoolserver.com/index.html` and play your game.
+# Deploy to GitHub Pages
+npm run deploy
