@@ -39,7 +39,7 @@ const config = {
 if (window.outerWidth < 768) {
   const game = new Phaser.Game(config)
 } else {
-  alert('You need a smartphone to play the game!')
+  alert("You need a smartphone to play the game, or you can just use mobile mode in your browser's DevTools.")
 }
 
 function MenuCreate() {
@@ -78,9 +78,6 @@ function MenuCreate() {
     .on('click', () => {
       currentScene.scene.start('gamePlay');
     })
-
-  const developerName = this.add.dom(window.innerWidth / 2, window.innerHeight - 100)
-    .createFromHTML(`<span class="developer"> Developed by <a target="blank" href="https://www.linkedin.com/in/jefferson-1994/">Jefferson Miranda </a> </span>`)
 }
 
 function preload() {
